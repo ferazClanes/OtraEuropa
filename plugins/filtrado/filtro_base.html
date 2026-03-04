@@ -1,0 +1,89 @@
+<!--
+filtro_base.html
+----------------
+
+Esta es la plantilla HTML base que el plugin FiltradoPlugin usará para
+reemplazar el contenido de docs/filtrar/index.md.
+
+El plugin inyecta aquí:
+- la lista de categorías
+- la lista de etiquetas
+- el JSON con todos los artículos
+- el template HTML del artículo (más adelante)
+- el script JS que hará el filtrado dinámico
+
+El objetivo de este archivo es definir la estructura mínima de la página
+de filtrado. El comportamiento dinámico se implementará en filtrar.js.
+-->
+
+<h1>Filtrar artículos</h1>
+
+<!--
+PANEL DE FILTROS
+----------------
+De momento solo incluimos el selector de categoría.
+Más adelante añadiremos:
+- selector de etiquetas
+- selector de fechas
+- selector de versiones
+-->
+<div id="panel-filtros">
+
+  <!-- Selector de categoría -->
+  <label for="filtro-categoria">Categoría:</label>
+  <select id="filtro-categoria">
+    <option value="">Todas las categorías</option>
+    {% for cat in categorias %}
+    <option value="{{ cat }}">{{ cat }}</option>
+    {% endfor %}
+  </select>
+
+  <!-- Aquí añadiremos más controles de filtrado -->
+</div>
+
+
+<!--
+TEMPLATE DEL ARTÍCULO
+---------------------
+Este <template> se rellenará desde el plugin con el HTML generado
+a partir de docs/filtrar/articulo.md.
+
+El JS clonará este template para cada artículo filtrado.
+-->
+<template id="articulo-template">
+  <!-- El plugin insertará aquí el HTML del template Markdown -->
+</template>
+
+
+<!--
+DATOS DE ARTÍCULOS
+------------------
+El plugin incrusta aquí un JSON con todos los artículos detectados.
+El JS lo leerá para aplicar los filtros.
+-->
+<script id="articulos-data" type="application/json">
+{{ articulos_json | safe }}
+</script>
+
+
+<!--
+RESULTADOS
+----------
+Aquí el JS insertará los artículos filtrados.
+-->
+<div id="resultados"></div>
+
+
+<!--
+SCRIPT DE FILTRADO
+------------------
+Este archivo contendrá la lógica de:
+- leer los filtros
+- parsear la URL
+- aplicar filtros a los artículos
+- renderizar resultados
+- actualizar la URL con pushState
+
+Lo añadiremos más adelante.
+-->
+<script src="filtrar.js"></script>

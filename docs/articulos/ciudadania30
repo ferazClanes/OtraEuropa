@@ -1,0 +1,79 @@
+# Ciudadanía 3.0: Lo que debería ser la ciudadanía europea en una Europa con administración digital
+
+## Introducción
+La digitalización europea avanza, pero lo hace de forma fragmentada. Cada administración, banco o empresa privada ha creado su propio sistema de autenticación, su propio canal de comunicación y su propio mecanismo de notificación. El resultado es un ecosistema disperso, poco fiable y difícil de gestionar para el ciudadano. Este borrador amplía la reflexión inicial sobre la **Ciudadanía 3.0**, detallando en qué consiste cada elemento esencial y cómo proyectos como **Clanes** pueden servir como prueba conceptual.
+
+## Problemas actuales
+
+### Fragmentación de la identidad digital
+- Múltiples sistemas de autenticación: certificados digitales, Cl@ve PIN, contraseñas, apps bancarias, SMS.
+- Dependencia de plataformas privadas para funciones básicas.
+- Falta de continuidad: certificados que caducan, apps que dejan de funcionar.
+
+### Canales de comunicación dispersos
+- Correos electrónicos que acaban en spam.
+- SMS que no llegan o llegan tarde.
+- Notificaciones duplicadas o contradictorias.
+- Ausencia de un canal oficial único.
+
+### Falta de mecanismos fehacientes
+- No existe una forma sencilla de demostrar que se ha solicitado una baja o reclamación.
+- Formularios web sin acuse de recibo.
+- Llamadas telefónicas sin registro verificable.
+
+### Incoherencia entre entidades públicas y privadas
+- Cada banco, eléctrica o aseguradora utiliza sistemas distintos.
+- No hay estándares comunes de comunicación.
+- El ciudadano debe adaptarse a cada entidad, no al revés.
+
+## Elementos esenciales de la Ciudadanía 3.0
+
+### Identidad digital soberana
+Una identidad digital estable, gratuita y controlada por el ciudadano.
+- Correo profesional gratuito.
+- Dominio digital estable.
+- Espacio personal digital.
+- Autenticación unificada.
+- Independencia de plataformas privadas.
+
+### Cuenta bancaria pública básica
+Una cuenta bancaria mínima garantizada por el Estado.
+- Transferencias gratuitas.
+- Pagos en comercio sin comisiones.
+- Acceso universal.
+- Base necesaria para moneda digital y comercio digital.
+
+### Buzón digital único
+Un único espacio donde recibir todas las notificaciones.
+- Notificaciones oficiales de todas las administraciones.
+- Comunicaciones de bancos, eléctricas y otras entidades autorizadas.
+- Registro histórico.
+- Acuse de recibo verificable.
+
+### Registro oficial de quejas y solicitudes
+Un mecanismo fehaciente para registrar solicitudes.
+- El ciudadano registra una petición.
+- La entidad está obligada a responder.
+- Queda constancia verificable.
+- Permite demostrar incumplimientos.
+
+### Interoperabilidad total
+La base técnica de la digitalización.
+- Estándares comunes.
+- APIs abiertas.
+- Portabilidad de datos.
+- Formatos interoperables.
+
+## Clanes como prueba conceptual
+El proyecto **Clanes** sirve como prototipo funcional de esta visión.
+- Identidad digital estable para cada persona.
+- Espacio personal independiente.
+- Correo profesional serio.
+- Subdominios temáticos para proyectos colaborativos.
+- Independencia de plataformas privadas.
+- Responsabilidad individual sobre lo publicado.
+
+Clanes demuestra que es posible construir una infraestructura digital común que respete la autonomía individual y facilite la colaboración.
+
+## Conclusión
+La Ciudadanía 3.0 no es un concepto futurista, sino una necesidad estructural para una Europa con administración digital. Garantizar identidad, comunicación, banca básica e interoperabilidad es esencial para que la digitalización sea real, eficiente e inclusiva. Este borrador servirá como base para desarrollar una idea más completa en el futuro.

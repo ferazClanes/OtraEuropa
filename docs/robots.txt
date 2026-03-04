@@ -1,0 +1,4 @@
+# Bloquea la indexación por robots del sitio, para evitar problemas SEO
+#La distribución del sitio se hará desde un CDN encargado de cachear y servir las páginas de origen.
+User-agent: *
+Disallow: /

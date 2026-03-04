@@ -1,0 +1,177 @@
+# Internet 3.0: Propuesta de una nueva arquitectura basada en identidad fuerte y comunicaciones seguras
+
+## 1. Resumen ejecutivo
+
+Este documento presenta una propuesta para una nueva arquitectura de Internet —Internet 3.0— basada en tres pilares fundamentales: **identidad fuerte**, **comunicaciones seguras por diseño** y **descubrimiento distribuido sin jerarquías**. La idea central es sustituir los mecanismos actuales de identidad, seguridad y resolución de nombres por un modelo más simple, más robusto y más descentralizado, capaz de devolver a usuarios, empresas y dispositivos el control sobre su existencia digital.
+
+La propuesta se fundamenta en un identificador universal (UUID) auto-generado, una clave raíz privada que actúa como autoridad criptográfica de la identidad y un sistema de descubrimiento distribuido que permite resolver identidades, claves, alias humanos y metadatos sin depender de servidores centrales. Sobre estos cimientos pueden construirse nuevos protocolos de correo, web, mensajería, IoT y administración electrónica, con seguridad y no repudio integrados desde la base.
+
+---
+
+## 2. Problemas fundamentales de Internet actual
+
+### 2.1 Ausencia de identidad nativa
+
+Internet fue diseñada para comunicar máquinas, no personas ni entidades. Los protocolos base (IP, TCP, UDP, HTTP, SMTP) no incluyen identidad. Solo manejan direcciones IP, nombres DNS y direcciones de correo, todos ellos dependientes de terceros y fácilmente falsificables. La identidad digital se improvisa mediante cuentas, contraseñas, certificados y proveedores externos, lo que genera fragmentación, suplantación y dependencia.
+
+### 2.2 Seguridad añadida como parche
+
+La mayoría de protocolos fundamentales nacieron sin seguridad. La autenticación, el cifrado y la integridad se añadieron después mediante TLS, certificados X.509 y mecanismos externos. Esto produce un ecosistema donde la seguridad es opcional, compleja, frágil y dependiente de autoridades centrales. La arquitectura actual no garantiza autenticidad ni no repudio de forma nativa.
+
+### 2.3 Dependencia de servicios centrales
+
+Servicios esenciales como DNS, autoridades de certificación, correo electrónico y plataformas de identidad están controlados por pocas entidades. Esto introduce puntos únicos de fallo, censura, políticas opacas y dependencia estructural. Para existir digitalmente, una persona o empresa necesita dominios, certificados, DNS y proveedores de correo, todos ellos gestionados por terceros.
+
+### 2.4 El caso del correo electrónico
+
+El correo electrónico, originalmente descentralizado y universal, se ha convertido en un servicio controlado por unos pocos proveedores globales. La complejidad creciente (SPF, DKIM, DMARC, reputación de IP, filtros de IA) hace que operar un servidor propio sea caro y difícil. La mayoría del correo mundial pasa por Google, Microsoft y Apple. Tener una identidad de correo propia se ha vuelto costoso y técnicamente inaccesible para la mayoría, obligando a usar identidades prestadas y no portables.
+
+### 2.5 Suplantación, spam y falta de no repudio
+
+La falta de identidad fuerte y de firmas obligatorias permite spam masivo, phishing y suplantación. Los protocolos actuales no permiten demostrar quién envió un mensaje ni garantizar su integridad. El no repudio solo existe en sistemas cerrados, no en Internet general.
+
+### 2.6 Coste creciente de tener identidad digital propia
+
+Para tener identidad digital independiente se necesitan dominios, DNS, certificados, hosting y conocimientos técnicos avanzados. Esto convierte la identidad digital en un lujo. La mayoría de usuarios dependen de identidades prestadas por proveedores, que no son portables y pueden ser suspendidas o usadas para rastreo.
+
+### 2.7 Falta de interoperabilidad y dependencia de plataformas
+
+Muchos servicios esenciales (mensajería, identidad, almacenamiento) están encerrados en plataformas privadas. Esto crea jardines cerrados, incompatibilidades y monopolios de facto. La interoperabilidad original de Internet se ha perdido.
+
+---
+
+## 3. Objetivos de la nueva arquitectura
+
+### 3.1 Identidad fuerte y universal
+
+La identidad debe ser única, estable, auto-generada, verificable por cualquiera y no dependiente de terceros. Debe servir para personas, empresas, servicios, dispositivos, documentos y transacciones.
+
+### 3.2 Seguridad por diseño
+
+Toda comunicación debe ser cifrada, firmada y verificable desde la base, sin certificados externos ni configuraciones complejas. El no repudio debe ser nativo.
+
+### 3.3 Descubrimiento distribuido
+
+Sustituir DNS y otros servicios jerárquicos por un sistema distribuido, replicado, resistente a censura y basado en firmas. Debe resolver identidades, claves, alias humanos y metadatos.
+
+### 3.4 Extensibilidad y autodescripción
+
+Cualquier entidad debe poder declararse a sí misma, describir qué es y qué protocolos soporta mediante metadatos firmados. Los tipos de entidad y protocolos también deben ser identificados por UUID y resolubles.
+
+### 3.5 Convivencia con Internet actual
+
+La transición debe ser gradual y compatible con DNS, HTTPS, SMTP y servicios existentes.
+
+---
+
+## 4. Identidad universal basada en UUID
+
+### 4.1 UUID como identificador estable
+
+Cada entidad genera un UUID público único, inmutable y no criptográfico. Sirve para identificar personas, empresas, servicios, dispositivos IoT, documentos o transacciones.
+
+### 4.2 Clave raíz privada
+
+Cada identidad genera una clave raíz privada que actúa como autoridad criptográfica. Es secreta, no caduca salvo compromiso y firma todas las claves derivadas y registros.
+
+### 4.3 Claves derivadas rotables
+
+Las claves operativas son derivadas, rotables y con caducidad. Se usan para firmar comunicaciones y metadatos. La clave raíz firma cada clave operativa, vinculándola al UUID.
+
+---
+
+## 5. Verificación criptográfica de pertenencia entre UUID y claves públicas
+
+### 5.1 Certificado de pertenencia
+
+Cada clave operativa se publica junto con un certificado firmado por la clave raíz que incluye el UUID, la clave pública operativa y metadatos de validez.
+
+### 5.2 Verificación universal
+
+Cualquier nodo puede verificar que la firma coincide con la clave raíz asociada al UUID. Si la firma es válida, la clave operativa pertenece a esa identidad y a ninguna otra.
+
+### 5.3 Imposibilidad de suplantación
+
+Un atacante no puede generar una clave operativa válida para un UUID ajeno porque no posee la clave raíz. La red rechaza cualquier registro cuya firma no coincida.
+
+### 5.4 Rotación segura
+
+La clave raíz firma la transición entre claves operativas, permitiendo rotación sin perder identidad.
+
+---
+
+## 6. Registro y descubrimiento distribuido
+
+### 6.1 Publicación de registros
+
+Una identidad publica un registro firmado que contiene:
+
+- UUID  
+- clave pública operativa  
+- firma de la clave raíz  
+- lista de tipos de entidad (UUID)  
+- lista de protocolos soportados (UUID)  
+- metadatos específicos por tipo  
+- alias humanos opcionales  
+- fechas de validez  
+
+### 6.2 Descubrimiento distribuido
+
+El sistema replica registros mediante DHT y gossip, valida firmas y rechaza suplantaciones. Resuelve UUID → claves → metadatos y alias humano → UUID sin servidores centrales.
+
+### 6.3 Alias humanos tipo DNS
+
+Los alias humanos (ej. `clanes.net`) son opcionales, firmados y resueltos por el mismo sistema. No dependen de registradores. Los conflictos se resuelven por “primer registro válido”.
+
+---
+
+## 7. Tipos de entidad y metadatos específicos
+
+### 7.1 Tipos identificados por UUID
+
+Cada tipo de entidad tiene su propio UUID y un registro que describe su propósito, estructura de metadatos y protocolos asociados. Ejemplos:
+
+- empresa  
+- persona  
+- servidor web  
+- servicio de correo  
+- dispositivo IoT  
+
+### 7.2 Metadatos específicos por tipo
+
+Cada tipo define sus propios metadatos:
+
+- empresa: razón social, CIF, certificación  
+- servidor web: alias, IP, puerto, protocolo  
+- correo: alias, endpoint, políticas  
+- IoT: modelo, firmware, capacidades  
+
+Una identidad puede declarar múltiples tipos simultáneamente.
+
+---
+
+## 8. Seguridad y no repudio integrados
+
+### 8.1 Cifrado por defecto
+
+Toda comunicación se inicia con intercambio de clave simétrica cifrada con la clave pública operativa. El tráfico posterior es cifrado y firmado.
+
+### 8.2 No repudio
+
+Cada mensaje firmado es verificable e irrefutable. La identidad del emisor queda garantizada criptográficamente.
+
+### 8.3 Independencia de CA y certificados
+
+La seguridad no depende de autoridades externas. La clave raíz es la única autoridad de la identidad.
+
+---
+
+## 9. Convivencia con Internet actual
+
+La arquitectura puede coexistir con DNS, HTTPS, SMTP y servicios actuales. La adopción puede ser progresiva mediante nuevos protocolos (`webx://`, `newmail:`), gateways y compatibilidad dual.
+
+---
+
+## 10. Conclusión
+
+La propuesta define los cimientos de una Internet más segura, más libre y más simple, basada en identidad autosoberana, descubrimiento distribuido y seguridad por diseño. Es un proyecto modular y viable, capaz de evolucionar hacia un estándar global y de devolver a usuarios y organizaciones el control sobre su identidad digital.
